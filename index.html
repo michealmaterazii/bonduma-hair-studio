@@ -50,6 +50,8 @@
   /* the display face set heavy and narrow: Bricolage at 600, 80% wide (the chosen option C) */
   h1, h2 { font-weight: 600; font-stretch: 80%; letter-spacing: -0.035em; }
   .hero h1 { line-height: .98; }
+  /* the visit panel stands as tall as the studio photograph beside it */
+  @media (min-width: 1024px) { #visit .visit--card { align-self: stretch; grid-template-rows: auto auto 1fr; } #visit .visit__rows { align-self: end; } }
   /* phone feel (mobile-native): no grey tap flash, no double-tap wait on controls, no text selection on a long press of a button */
   html { -webkit-tap-highlight-color: transparent; }
   a, button { touch-action: manipulation; }
@@ -106,6 +108,27 @@
       </div>
       <div class="span-3 start-10 hero__cta"><a class="btn btn--primary" href="https://wa.me/237650304701?text=Hello%20Bonduma%20Hair%20Studio%2C%20I%27d%20like%20to%20book%3A%20">Book on WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
     </div></div>
+  </section>
+  <section class="section" id="visit" data-place="visit" aria-labelledby="visit-h">
+    <div class="wrap grid grid--top">
+      <div class="visit visit--card span-6">
+        <div class="visit__head"><h2 id="visit-h">Visit</h2></div>
+        <div class="visit__cols">
+          <div class="visit__col stack-4">
+            <address class="visit__address">Bonduma<br>Buea, South-West Region</address>
+            <a class="link" href="https://www.openstreetmap.org/search?query=Bonduma%20Buea">See the area</a>
+          </div>
+          <div class="visit__col">
+            <dl class="hours" data-tz="Africa/Douala" data-assumed><dt data-days="mon-fri">Mon to Fri</dt><dd>8:00 to 19:00</dd><dt data-days="sat">Sat</dt><dd>7:00 to 20:00</dd><dt data-days="sun">Sun</dt><dd>13:00 to 18:00</dd></dl>
+          </div>
+        </div>
+        <ul class="visit__rows">
+          <li><span>Walk-ins</span><span>Cuts and trims, before 12:00</span></li>
+          <li><span>At home</span><span>Braids across Buea, <span data-assumed>3,000 FCFA</span> extra</span></li>
+        </ul>
+      </div>
+      <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1"><img src="assets/photos-bh/visit-room.webp" srcset="assets/photos-bh/visit-room-640.webp 640w, assets/photos-bh/visit-room.webp 1200w" sizes="(min-width: 1024px) 588px, 100vw" width="1200" height="1200" alt="A long studio with warm wood counters, chrome barber chairs and round lights in the ceiling, seen from the door" loading="lazy"></figure>
+    </div>
   </section>
 </main>
 <nav class="actionbar" aria-label="Quick actions">

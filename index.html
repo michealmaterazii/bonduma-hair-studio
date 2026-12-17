@@ -50,8 +50,35 @@
   /* the display face set heavy and narrow: Bricolage at 600, 80% wide (the chosen option C) */
   h1, h2 { font-weight: 600; font-stretch: 80%; letter-spacing: -0.035em; }
   .hero h1 { line-height: .98; }
-  /* the visit panel stands as tall as the studio photograph beside it */
-  @media (min-width: 1024px) { #visit .visit--card { align-self: stretch; grid-template-rows: auto auto 1fr; } #visit .visit__rows { align-self: end; } }
+  /* Visit, the collage (owner's pick V3): a Toghu-black card in the middle, four photographs around it */
+  #visit { --h: 1; }
+  .v3 { position: relative; height: calc(100svh - var(--nav) - 2 * var(--s-7)); min-height: 600px; }
+  .v3__card { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; width: min(440px, 100%); background: var(--p-ink); color: var(--p-bg); padding: 44px; }
+  .v3__card h2 { color: var(--p-bg); margin: 0 0 24px; }
+  .v3__card address { font-style: normal; font-size: 22px; line-height: 32px; margin-bottom: 8px; }
+  .v3__card .link { color: #e2a43b; }
+  .v3__card .hours { margin-top: 24px; }
+  .v3__card .hours * { color: var(--p-bg); }
+  .v3__card p { margin: 20px 0 0; font-size: 16px; line-height: 24px; color: #cfc4b4; }
+  .v3__pic { position: absolute; margin: 0; overflow: hidden; box-shadow: 0 24px 48px -24px rgba(29, 23, 18, .45); }
+  .v3__pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  @media (max-width: 1023px) {
+    .v3 { height: auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .v3__card { position: static; grid-column: 1 / -1; width: auto; transform: none; order: -1; padding: 32px 28px; }
+    .v3__pic { position: static; width: auto !important; height: auto !important; aspect-ratio: 1; }
+  }
+  /* Visit animation: the photographs fly in one by one from a tilt and settle, the card wipes up,
+     then each photograph drifts on its own slow loop; a hovered photograph lifts. Still under reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    .js-anim .v3__pic { opacity: 0; transform: translate(var(--fx), var(--fy)) rotate(var(--fr)) scale(.92);
+      transition: opacity .8s ease var(--d), transform 1.2s cubic-bezier(.16, .84, .24, 1) var(--d), box-shadow .4s ease; }
+    .js-anim .v3__card { clip-path: inset(100% 0 0 0); transition: clip-path 1s cubic-bezier(.65, 0, .25, 1) .35s; }
+    .js-anim .v3.is-in .v3__pic { opacity: 1; transform: none; }
+    .js-anim .v3.is-in .v3__card { clip-path: inset(0 0 0 0); }
+    .v3.is-in .v3__pic img { animation: v3-drift var(--float, 7s) ease-in-out calc(var(--d) + 1.4s) infinite alternate; }
+    @keyframes v3-drift { from { transform: scale(1.04) translate(0, 0); } to { transform: scale(1.08) translate(-1.5%, -1.5%); } }
+    .js-anim .v3.is-in .v3__pic:hover { transform: translateY(-8px); box-shadow: 0 36px 60px -24px rgba(29, 23, 18, .55); transition-delay: 0s; }
+  }
   /* phone feel (mobile-native): no grey tap flash, no double-tap wait on controls, no text selection on a long press of a button */
   html { -webkit-tap-highlight-color: transparent; }
   a, button { touch-action: manipulation; }
@@ -110,30 +137,32 @@
     </div></div>
   </section>
   <section class="section" id="visit" data-place="visit" aria-labelledby="visit-h">
-    <div class="wrap grid grid--top">
-      <div class="visit visit--card span-6">
-        <div class="visit__head"><h2 id="visit-h">Visit</h2></div>
-        <div class="visit__cols">
-          <div class="visit__col stack-4">
-            <address class="visit__address">Bonduma<br>Buea, South-West Region</address>
-            <a class="link" href="https://www.openstreetmap.org/search?query=Bonduma%20Buea">See the area</a>
-          </div>
-          <div class="visit__col">
-            <dl class="hours" data-tz="Africa/Douala" data-assumed><dt data-days="mon-fri">Mon to Fri</dt><dd>8:00 to 19:00</dd><dt data-days="sat">Sat</dt><dd>7:00 to 20:00</dd><dt data-days="sun">Sun</dt><dd>13:00 to 18:00</dd></dl>
-          </div>
-        </div>
-        <ul class="visit__rows">
-          <li><span>Walk-ins</span><span>Cuts and trims, before 12:00</span></li>
-          <li><span>At home</span><span>Braids across Buea, <span data-assumed>3,000 FCFA</span> extra</span></li>
-        </ul>
+    <div class="wrap"><div class="v3" data-reveal>
+      <figure class="v3__pic" style="left: 0; top: 2%; width: 30%; height: 52%; --fx: -60px; --fy: 40px; --fr: -6deg; --d: 0s; --float: 7s"><img src="assets/photos-bh/visit-tall.webp" width="1000" height="1250" alt="The studio from the door: wood counters, chrome chairs, round lights in the ceiling" loading="lazy"></figure>
+      <figure class="v3__pic" style="left: 5%; top: 60%; width: 20%; height: 34%; --fx: -40px; --fy: 70px; --fr: 5deg; --d: .12s; --float: 6s"><img src="assets/photos-bh/c-hands2.webp" width="720" height="720" alt="Hands braiding textured hair" loading="lazy"></figure>
+      <figure class="v3__pic" style="right: 0; top: 0; width: 24%; height: 40%; --fx: 60px; --fy: -30px; --fr: 6deg; --d: .24s; --float: 8s"><img src="assets/photos-bh/c-fade-braid.webp" width="720" height="720" alt="A fade with braids on top, in profile" loading="lazy"></figure>
+      <figure class="v3__pic" style="right: 6%; top: 48%; width: 28%; height: 46%; --fx: 50px; --fy: 60px; --fr: -4deg; --d: .36s; --float: 6.5s"><img src="assets/photos-bh/c-afro.webp" width="720" height="720" alt="A woman with a full afro" loading="lazy"></figure>
+      <div class="v3__card">
+        <h2 id="visit-h">Visit</h2>
+        <address>Bonduma, Buea<br>South-West Region</address>
+        <a class="link" href="https://www.openstreetmap.org/search?query=Bonduma%20Buea">See the area</a>
+        <dl class="hours" data-tz="Africa/Douala" data-assumed><dt data-days="mon-fri">Mon to Fri</dt><dd>8:00 to 19:00</dd><dt data-days="sat">Sat</dt><dd>7:00 to 20:00</dd><dt data-days="sun">Sun</dt><dd>13:00 to 18:00</dd></dl>
+        <p>Walk-ins for cuts before 12:00. Braids at home across Buea, <span data-assumed>3,000 FCFA</span> extra.</p>
       </div>
-      <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1"><img src="assets/photos-bh/visit-room.webp" srcset="assets/photos-bh/visit-room-640.webp 640w, assets/photos-bh/visit-room.webp 1200w" sizes="(min-width: 1024px) 588px, 100vw" width="1200" height="1200" alt="A long studio with warm wood counters, chrome barber chairs and round lights in the ceiling, seen from the door" loading="lazy"></figure>
-    </div>
+    </div></div>
   </section>
 </main>
 <nav class="actionbar" aria-label="Quick actions">
   <a class="btn btn--primary" href="https://wa.me/237650304701?text=Hello%20Bonduma%20Hair%20Studio%2C%20I%27d%20like%20to%20book%3A%20">Book on WhatsApp</a>
 </nav>
+<script>
+  /* the Visit collage plays once when a quarter of it is on screen */
+  document.documentElement.classList.add('js-anim');
+  const v3 = document.querySelector('.v3');
+  if (v3 && 'IntersectionObserver' in window) {
+    new IntersectionObserver((es, ob) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); ob.disconnect(); } }), { threshold: .25 }).observe(v3);
+  } else if (v3) { v3.classList.add('is-in'); }
+</script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>

@@ -3,6 +3,14 @@
 Set by the owner (materazii Micheal). Every section is built and checked against these.
 Keep: the braided-ring logo and booking on WhatsApp. Photographs: real, fitting a Cameroonian barbershop in Buea.
 
+## Chosen by the owner
+- **Palette, Mahogany and gold** (barber-chair leather and gilt on warm cream):
+  - cream `#f3e9da`, the neutral background
+  - mahogany `#3b1d14`, the primary and the dark text colour
+  - gold `#c99a3d`, the one accent: the booking button and key moments only, always with mahogany text on it, never gold text on cream (too faint to read)
+  - oxblood `#7a2e1b`, a deeper shade of the primary for hovers and the logo's ring, not a fourth colour
+- **Type, Bricolage Grotesque + Figtree:** Bricolage Grotesque for headings, Figtree for body text, menus and buttons.
+
 ## Premium
 1. **White space:** more than feels comfortable. Generous margins and padding; never cram the first screen.
 2. **Hierarchy:** each screen has one obvious headline, one supporting line and one obvious next step. Not everything bold.

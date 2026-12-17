@@ -33,4 +33,6 @@ Takeaway: restraint. Fewer fonts, colours and messages per screen, more care ove
 7. **Visuals:** chosen early; real and high quality; responsive, compressed, with alt text.
 8. **Calls to action:** clearly visible with space around them; one relevant action on each page; the same wording for the same action everywhere.
 9. **Responsive:** simple menus, thumb-sized buttons, fast on a phone, no big blocks of text, tested across browsers.
-10. **Accessibility:** (the owner's text was cut off here; to be completed)
+10. **Accessibility:** dropped by the owner ("forget about the accessibility").
+
+**Format:** one long page, no other pages (the 404 aside).

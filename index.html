@@ -12,14 +12,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
-<meta name="theme-color" content="#f4eee4">
+<meta name="theme-color" content="#efe6d6">
 <!-- <link rel="canonical" href="https://[the client's domain]/"> -->
 <meta name="site-kind" content="other">
 <meta name="page-type" content="place">
 <meta name="page-kind" content="place">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..600&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -29,14 +29,14 @@
 <!-- <html lang="en" data-radius="soft">; keep this <style> after the links: layout.css resets --ly-scale -->
 <style>
 :root {
-  --p-bg: #f4eee4; --p-surface: #ebe1d1; --p-ink: #16110d; --p-muted: #68625b;
-  --p-accent: #a3311d; --p-accent-ink: #f4eee4; --p-action: #a3311d; --p-action-ink: #f4eee4;
-  --p-inv-bg: #16110d; --p-inv-surface: #231d19; --p-inv-ink: #f4eee4; --p-inv-muted: #979189;
-  --p-inv-accent: #f4eee4; --p-inv-accent-ink: #16110d; --p-inv-action: #f4eee4; --p-inv-action-ink: #16110d;
-  --font-display: "Instrument Serif", Georgia, serif;
-  --font-text: "Instrument Sans", system-ui, sans-serif;
+  --p-bg: #efe6d6; --p-surface: #e4d7c2; --p-ink: #1d1712; --p-muted: #5f574f;
+  --p-accent: #a3311d; --p-accent-ink: #efe6d6; --p-action: #a3311d; --p-action-ink: #efe6d6;
+  --p-inv-bg: #1d1712; --p-inv-surface: #29231d; --p-inv-ink: #efe6d6; --p-inv-muted: #988f84;
+  --p-inv-accent: #efe6d6; --p-inv-accent-ink: #1d1712; --p-inv-action: #efe6d6; --p-inv-action-ink: #1d1712;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-text: "Figtree", system-ui, sans-serif;
   --display-weight: 400;
-  --display-tracking: -0.012em;
+  --display-tracking: -0.03em;
 }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -47,10 +47,9 @@
   /* the salon's own logo in the split nav's centre */
   .nav__logo .logo { display: block; height: 36px; width: auto; }
   @media (max-width: 639px) { .nav__logo .logo { height: 30px; } }
-  /* the place's name in the h1 set in the logo's italic */
-  .hero h1 em { font-style: italic; }
-  /* the two-photograph hero: under 1024 the crop moves onto the braids portrait instead of the gutter */
-  @media (max-width: 1023px) { .hero--place > img.hero__bg { object-position: var(--ly-pos-phone, var(--ly-pos)); } }
+  /* the display face set heavy and narrow: Bricolage at 600, 80% wide (the chosen option C) */
+  h1, h2 { font-weight: 600; font-stretch: 80%; letter-spacing: -0.035em; }
+  .hero h1 { line-height: .98; }
   /* phone feel (mobile-native): no grey tap flash, no double-tap wait on controls, no text selection on a long press of a button */
   html { -webkit-tap-highlight-color: transparent; }
   a, button { touch-action: manipulation; }
@@ -59,11 +58,11 @@
 </head>
 <body>
 <!-- type: place (unisex hair salon, Bonduma, Buea)
-     deal: hero place (printed), nav nav-split, footer footer-columns, rhythm colour-band, buttons solid,
+     deal: hero triptych (the owner chose option C of five over the printed place hero), nav nav-split, footer footer-columns, rhythm colour-band, buttons solid,
            mark: the salon's own logo (braided ring) in place of the dealt ring, offer tall-small, place strip,
            type moment name, rooms side (not used: no rooms)
-     palette: start.mjs brand, Toghu cloth: ivory ground #f4eee4, Toghu black ink #16110d, Toghu red action #a3311d, saffron on the black band
-     type: Instrument Serif / Instrument Sans (the logo's faces; --force, not on the place list)
+     palette: start.mjs brand, Toghu cloth: sand ground #efe6d6, Toghu black ink #1d1712, Toghu red action #a3311d, saffron on the black band
+     type: Bricolage Grotesque 600 at 80% width / Figtree (option C; --force)
      moments: picture-develops (one moment) -->
 <header class="nav nav--split">
   <div class="wrap nav__bar">
@@ -94,14 +93,18 @@
   </div>
 </header>
 <main id="top">
-  <section class="hero hero--place" data-enter aria-labelledby="hero-h">
-    <img class="hero__bg" data-phone-fill src="assets/photos-bh/hero.webp" srcset="assets/photos-bh/hero-640.webp 640w, assets/photos-bh/hero-1200.webp 1200w, assets/photos-bh/hero.webp 2400w" sizes="(max-width: 639px) 1070px, 100vw" width="2400" height="1100" alt="Left, a smiling woman with long braids and gold cuffs; right, a barber lining up a young man's beard" style="--ly-pos: 50% 28%; --ly-pos-phone: 12% 30%" fetchpriority="high">
-    <div class="wrap"><div class="hero-text">
-      <div class="hero__text">
-        <h1 id="hero-h">Unisex hair salon in <em>Bonduma</em>, Buea</h1>
-        <p class="hero__lead">Braids, locs and sharp fades, from 8:00, Monday to Saturday.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="https://wa.me/237650304701?text=Hello%20Bonduma%20Hair%20Studio%2C%20I%27d%20like%20to%20book%3A%20">Book on WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+  <section class="hero hero--triptych" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="span-3">
+        <h1 id="hero-h">Hair studio for braids, locs and fades</h1>
+        <p class="hero__lead">Unisex, in Bonduma, Buea. Knotless braids from <span data-assumed>15,000 FCFA</span>, a skin fade <span data-assumed>2,000</span>.</p>
       </div>
+      <div class="ly-collage span-6 start-4" role="img" aria-label="Knotless braids, a skin fade, an afro, twists and braiding hands at work">
+        <div class="ly-collage__set is-on"><div class="ly-piece" style="left: 4%; top: 6%; width: 48%; height: 62%"><img src="assets/photos-bh/c-braids-colour.webp" width="720" height="720" alt="" style="object-position: 50% 20%"></div><div class="ly-piece" style="left: 56%; top: 20%; width: 40%; height: 44%"><img src="assets/photos-bh/c-fade-cut.webp" width="720" height="720" alt="" style="object-position: 50% 40%"></div><div class="ly-piece" style="left: 30%; top: 64%; width: 36%; height: 32%"><img src="assets/photos-bh/c-hands1.webp" width="720" height="720" alt="" style="object-position: 50% 40%"></div></div>
+        <div class="ly-collage__set" aria-hidden="true"><div class="ly-piece" style="left: 6%; top: 10%; width: 40%; height: 56%"><img src="assets/photos-bh/c-afro.webp" width="720" height="720" alt="" style="object-position: 50% 25%"></div><div class="ly-piece" style="left: 50%; top: 6%; width: 46%; height: 36%"><img src="assets/photos-bh/c-nape.webp" width="720" height="720" alt="" style="object-position: 50% 40%"></div><div class="ly-piece" style="left: 48%; top: 48%; width: 44%; height: 46%"><img src="assets/photos-bh/c-twists.webp" width="720" height="720" alt="" style="object-position: 50% 40%"></div></div>
+        <div class="ly-collage__set" aria-hidden="true"><div class="ly-piece" style="left: 4%; top: 8%; width: 44%; height: 60%"><img src="assets/photos-bh/c-razor.webp" width="720" height="720" alt="" style="object-position: 50% 30%"></div><div class="ly-piece" style="left: 52%; top: 14%; width: 40%; height: 50%"><img src="assets/photos-bh/c-fade-braid.webp" width="720" height="720" alt="" style="object-position: 50% 30%"></div><div class="ly-piece" style="left: 20%; top: 66%; width: 42%; height: 30%"><img src="assets/photos-bh/c-hands2.webp" width="720" height="720" alt="" style="object-position: 50% 40%"></div></div>
+      </div>
+      <div class="span-3 start-10 hero__cta"><a class="btn btn--primary" href="https://wa.me/237650304701?text=Hello%20Bonduma%20Hair%20Studio%2C%20I%27d%20like%20to%20book%3A%20">Book on WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
     </div></div>
   </section>
 </main>
